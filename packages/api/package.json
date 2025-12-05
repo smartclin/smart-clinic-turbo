@@ -1,0 +1,28 @@
+{
+  "name": "@smart-clinic/api",
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    }
+  },
+  "type": "module",
+  "scripts": {},
+  "devDependencies": {
+    "@smart-clinic/config": "workspace:*"
+  },
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "dependencies": {
+    "@trpc/server": "catalog:",
+    "@trpc/client": "catalog:",
+    "next": "15.5.4",
+    "dotenv": "catalog:",
+    "zod": "^4.1.11",
+    "@smart-clinic/auth": "workspace:*",
+    "@smart-clinic/db": "workspace:*"
+  }
+}
