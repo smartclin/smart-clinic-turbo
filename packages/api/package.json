@@ -1,5 +1,19 @@
 {
-  "name": "@smart-clinic/api",
+  "dependencies": {
+    "@smart-clinic/auth": "workspace:*",
+    "@smart-clinic/db": "workspace:*",
+    "@smart-clinic/shared": "workspace:*",
+    "@trpc/client": "catalog:",
+    "@trpc/server": "catalog:",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "dotenv": "catalog:",
+    "next": "^16.0.7",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@smart-clinic/config": "workspace:*"
+  },
   "exports": {
     ".": {
       "default": "./src/index.ts"
@@ -8,21 +22,10 @@
       "default": "./src/*.ts"
     }
   },
-  "type": "module",
-  "scripts": {},
-  "devDependencies": {
-    "@smart-clinic/config": "workspace:*"
-  },
+  "name": "@smart-clinic/api",
   "peerDependencies": {
     "typescript": "^5"
   },
-  "dependencies": {
-    "@trpc/server": "catalog:",
-    "@trpc/client": "catalog:",
-    "next": "15.5.4",
-    "dotenv": "catalog:",
-    "zod": "^4.1.11",
-    "@smart-clinic/auth": "workspace:*",
-    "@smart-clinic/db": "workspace:*"
-  }
+  "scripts": {},
+  "type": "module"
 }

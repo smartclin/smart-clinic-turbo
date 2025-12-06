@@ -1,2 +1,90 @@
+# ===========================
+# Bun Global Install Settings
+# ===========================
 [install]
+# Use the safest linker for Turborepo monorepos
 linker = "isolated"
+
+# Keep install logs minimal but informative
+logLevel = "warn"
+
+# Disable experimental smol linker
+smol = false
+
+# Disable Bun telemetry
+telemetry = false
+
+# Automatically write lockfiles
+saveTextLockfile = true
+
+# Allow lockfile updates (do not freeze)
+frozenLockfile = false
+
+# No dry runs
+dryRun = false
+
+# Prefer semver ranges for dependencies
+exact = false
+
+# Fallback symlinks in monorepos
+auto = "fallback"
+
+# ===========================
+# JSX / React / TypeScript Settings
+# ===========================
+jsx = "react-jsx"
+jsxFactory = "React.createElement"
+jsxFragment = "React.Fragment"
+jsxImportSource = "react"
+
+# Enable automatic tsconfig generation for Next.js
+tsconfig = true
+
+# ===========================
+# Global Definitions for Dev
+# ===========================
+[define]
+"process.env.NODE_ENV" = "\"development\""
+"process.platform" = "\"linux\""
+"global" = "globalThis"
+
+# ===========================
+# Loader Configurations
+# ===========================
+[loader]
+# Let Next.js handle CSS, fonts, and images
+".css" = "text"
+".module.css" = "text"
+".scss" = "text"
+".module.scss" = "text"
+".woff2" = "file"
+".woff" = "file"
+".ttf" = "file"
+".otf" = "file"
+".svg" = "file"
+".png" = "file"
+".jpg" = "file"
+".jpeg" = "file"
+".gif" = "file"
+".webp" = "file"
+
+# ===========================
+# Node Compatibility
+# ===========================
+[node]
+# Improve Node.js compatibility for Next.js + Prisma + tRPC
+compat = true
+# Disable smol Node features for stability
+smol = false
+
+# ===========================
+# Optional Dev Enhancements
+# ===========================
+[dev]
+# Enable hot module reloading for faster DX
+hmr = true
+# Enable source maps
+sourcemap = true
+
+[server]
+serverExternalPackages = ["pg"]

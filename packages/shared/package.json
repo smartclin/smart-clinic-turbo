@@ -1,0 +1,30 @@
+{
+  "dependencies": {
+    "luxon": "^3.7.2",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@types/bun": "latest",
+    "@types/luxon": "^3.7.1"
+  },
+  "exports": {
+    ".": {
+      "default": "./src/index.ts"
+    },
+    "./*": {
+      "default": "./src/*.ts"
+    },
+    "./types/*": {
+      "default": "./src/types/*.ts"
+    }
+  },
+  "module": "src/index.ts",
+  "name": "@smart-clinic/shared",
+  "peerDependencies": {
+    "typescript": "^5"
+  },
+  "scripts": {
+    "check-types": "tsc --noEmit --emitDeclarationOnly false"
+  },
+  "type": "module"
+}

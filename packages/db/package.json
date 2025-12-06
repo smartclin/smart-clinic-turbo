@@ -1,32 +1,39 @@
 {
-  "name": "@smart-clinic/db",
-  "type": "module",
+  "dependencies": {
+    "@faker-js/faker": "^10.1.0",
+    "@smart-clinic/shared": "workspace:*",
+    "date-fns": "^4.1.0",
+    "date-fns-tz": "^3.2.0",
+    "dotenv": "catalog:",
+    "drizzle-orm": "^0.45.0",
+    "pg": "^8.16.3",
+    "uuid": "^13.0.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@smart-clinic/config": "workspace:*",
+    "@types/pg": "^8.15.6",
+    "drizzle-kit": "^0.31.8"
+  },
   "exports": {
     ".": {
       "default": "./src/index.ts"
     },
     "./*": {
       "default": "./src/*.ts"
-    }
+    },
+    "./queries/*": "./src/queries/*.ts"
   },
-  "scripts": {
-    "db:push": "drizzle-kit push",
-    "db:studio": "drizzle-kit studio",
-    "db:generate": "drizzle-kit generate",
-    "db:migrate": "drizzle-kit migrate"
-  },
-  "devDependencies": {
-    "drizzle-kit": "^0.31.2",
-    "@types/pg": "^8.11.11",
-    "@smart-clinic/config": "workspace:*"
-  },
+  "name": "@smart-clinic/db",
   "peerDependencies": {
     "typescript": "^5"
   },
-  "dependencies": {
-    "drizzle-orm": "^0.44.2",
-    "pg": "^8.14.1",
-    "dotenv": "catalog:",
-    "zod": "^4.1.11"
-  }
+  "scripts": {
+    "check-types": "tsc --noEmit --emitDeclarationOnly false",
+    "db:generate": "drizzle-kit generate",
+    "db:migrate": "drizzle-kit migrate",
+    "db:push": "drizzle-kit push",
+    "db:studio": "drizzle-kit studio"
+  },
+  "type": "module"
 }

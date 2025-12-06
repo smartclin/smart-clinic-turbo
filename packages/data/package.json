@@ -1,0 +1,19 @@
+{
+  "exports": {
+    ".": {
+      "default": "./src/index.ts",
+      "import": "./dist/index.js",
+      "types": "./dist/index.d.ts"
+    }
+  },
+  "files": ["dist"],
+  "main": "index.ts",
+  "name": "@smart-clinic/data",
+  "private": true,
+  "scripts": {
+    "build": "tsup src/index.ts --format esm --dts"
+  },
+  "type": "module",
+  "types": "./dist/index.d.ts",
+  "version": "0.0.0"
+}

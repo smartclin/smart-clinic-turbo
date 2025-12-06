@@ -1,5 +1,15 @@
 {
-  "name": "@smart-clinic/auth",
+  "dependencies": {
+    "@smart-clinic/db": "workspace:*",
+    "better-auth": "catalog:",
+    "dotenv": "catalog:",
+    "drizzle-orm": "^0.45.0",
+    "uuid": "^13.0.0",
+    "zod": "^4.1.13"
+  },
+  "devDependencies": {
+    "@smart-clinic/config": "workspace:*"
+  },
   "exports": {
     ".": {
       "default": "./src/index.ts"
@@ -8,18 +18,13 @@
       "default": "./src/*.ts"
     }
   },
-  "type": "module",
-  "scripts": {},
-  "devDependencies": {
-    "@smart-clinic/config": "workspace:*"
-  },
+  "name": "@smart-clinic/auth",
   "peerDependencies": {
     "typescript": "^5"
   },
-  "dependencies": {
-    "better-auth": "catalog:",
-    "dotenv": "catalog:",
-    "zod": "^4.1.11",
-    "@smart-clinic/db": "workspace:*"
-  }
+  "scripts": {
+    "auth:gen": "bunx @better-auth/cli generate --config src/index.ts --output ../db/src/schema/auth.ts",
+    "check-types": "tsc --noEmit --emitDeclarationOnly false"
+  },
+  "type": "module"
 }
